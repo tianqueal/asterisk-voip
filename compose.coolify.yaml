@@ -1,0 +1,25 @@
+# Centralita Asterisk del trabajo CDA con Docker Compose para despliegue en
+# servidor Linux / Coolify (network_mode: host, imagen autocontenida).
+# Para desarrollo local en Windows/macOS/Linux usa compose.yaml.
+services:
+  asterisk:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: asterisk-cda:latest
+    init: true
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      EXTERNAL_IP: ${EXTERNAL_IP:-}
+      LOCAL_NET: ${LOCAL_NET:-}
+      RTP_PORT_START: ${RTP_PORT_START:-10000}
+      RTP_PORT_END: ${RTP_PORT_END:-10099}
+      PJSIP_TRANSPORT: ${PJSIP_TRANSPORT:-}
+    volumes:
+      - buzones:/var/spool/asterisk   # los mensajes de voz sobreviven al contenedor
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  buzones:
