@@ -18,6 +18,10 @@ services:
       PJSIP_TRANSPORT: ${PJSIP_TRANSPORT:-}
     volumes:
       - buzones:/var/spool/asterisk   # los mensajes de voz sobreviven al contenedor
+    logging:
+      driver: journald
+      options:
+        tag: asterisk-cda
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
 
