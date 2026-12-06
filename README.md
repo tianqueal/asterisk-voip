@@ -20,20 +20,32 @@ Hay dos métodos. Los dos usan la misma configuración de [`configs/`](configs/)
 | Aplicar cambios de `configs/` | `./vm/actualizar_config.sh <ID>` | `docker compose exec asterisk cda-recargar` |
 | Guía | [docs/vm.md](docs/vm.md) | [docs/docker.md](docs/docker.md) |
 
-Con Docker hay que indicar antes la IP del equipo en la red de los móviles:
-`echo "EXTERNAL_IP=192.168.1.50" > .env` (ver [docs/docker.md](docs/docker.md)).
+### Fichero `.env` (solo Docker)
+
+Antes de arrancar con Docker, crea un fichero `.env` junto a `compose.yaml` con
+la IP de tu equipo en la red de los móviles (sin ella, las llamadas conectan
+pero sin audio):
+
+```
+EXTERNAL_IP=192.168.1.50
+```
+
+El fichero no se incluye en el repositorio porque la IP cambia de un equipo a
+otro. La máquina virtual no lo necesita. Más detalles en
+[docs/docker.md](docs/docker.md).
 
 ## Estructura
 
 ```
-configs/         configuración de Asterisk, común a los dos métodos
+configs/              configuración de Asterisk, común a los dos métodos
   ├── pjsip.conf       transporte, extensiones y contraseñas
   ├── extensions.conf  plan de marcado
   ├── voicemail.conf   buzones de voz
   └── modules.conf     módulos (sin chan_sip)
-vm/              despliegue en VirtualBox y sus tests
-docker/          imagen Docker (Dockerfile y scripts del contenedor)
-compose.yaml     arranque con Docker Compose
-docs/            guías de cada método
-.github/         CI (tests del script de la VM)
+vm/                   despliegue en VirtualBox y sus tests
+docker/               imagen Docker (Dockerfile y scripts del contenedor)
+compose.yaml          arranque con Docker Compose
+compose.coolify.yaml  variante para desplegar en Coolify (red del host, Linux)
+docs/                 guías de cada método
+.github/              CI (tests del script de la VM)
 ```
