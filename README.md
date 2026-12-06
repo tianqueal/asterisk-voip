@@ -37,14 +37,15 @@ otro. La máquina virtual no lo necesita. Más detalles en
 ## Estructura
 
 ```
-configs/         configuración de Asterisk, común a los dos métodos
+configs/              configuración de Asterisk, común a los dos métodos
   ├── pjsip.conf       transporte, extensiones y contraseñas
   ├── extensions.conf  plan de marcado
   ├── voicemail.conf   buzones de voz
   └── modules.conf     módulos (sin chan_sip)
-vm/              despliegue en VirtualBox y sus tests
-docker/          imagen Docker (Dockerfile y scripts del contenedor)
-compose.yaml     arranque con Docker Compose
-docs/            guías de cada método
-.github/         CI (tests del script de la VM)
+vm/                   despliegue en VirtualBox y sus tests
+docker/               imagen Docker (Dockerfile y scripts del contenedor)
+compose.yaml          arranque con Docker Compose
+compose.coolify.yaml  variante para desplegar en Coolify (red del host, Linux)
+docs/                 guías de cada método
+.github/              CI (tests del script de la VM)
 ```
