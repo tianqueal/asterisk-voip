@@ -1,0 +1,3 @@
+# Fuerza LF en todos los ficheros de texto, independientemente del sistema operativo.
+* text=auto eol=lf
+*.sh text eol=lf
