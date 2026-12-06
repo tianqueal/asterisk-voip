@@ -20,8 +20,19 @@ Hay dos métodos. Los dos usan la misma configuración de [`configs/`](configs/)
 | Aplicar cambios de `configs/` | `./vm/actualizar_config.sh <ID>` | `docker compose exec asterisk cda-recargar` |
 | Guía | [docs/vm.md](docs/vm.md) | [docs/docker.md](docs/docker.md) |
 
-Con Docker hay que indicar antes la IP del equipo en la red de los móviles:
-`echo "EXTERNAL_IP=192.168.1.50" > .env` (ver [docs/docker.md](docs/docker.md)).
+### Fichero `.env` (solo Docker)
+
+Antes de arrancar con Docker, crea un fichero `.env` junto a `compose.yaml` con
+la IP de tu equipo en la red de los móviles (sin ella, las llamadas conectan
+pero sin audio):
+
+```
+EXTERNAL_IP=192.168.1.50
+```
+
+El fichero no se incluye en el repositorio porque la IP cambia de un equipo a
+otro. La máquina virtual no lo necesita. Más detalles en
+[docs/docker.md](docs/docker.md).
 
 ## Estructura
 
